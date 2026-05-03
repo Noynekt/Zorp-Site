@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enter Code</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    input {
+      font-size: 24px;
+      padding: 10px;
+      width: 170px;
+      text-align: center;
+      letter-spacing: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    #video {
+      display: none;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Enter Code</h1>
+  <input type="text" id="codeInput" placeholder="XX-XX-XX" maxlength="8">
+  <br>
+  <button onclick="checkCode()">Submit</button>
+
+  <div id="video">
+    <h2>Access Granted</h2>
+    <iframe 
+      id="ytVideo"
+      width="800" 
+      height="450" 
+      src=""
+      title="Green Alien singing just the two of us"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    const correctCode = "90-46-58"; // change this if needed
+    const input = document.getElementById("codeInput");
+
+    // Auto-format XX-XX-XX
+    input.addEventListener("input", function () {
+      let value = input.value.replace(/\D/g, "");
+      if (value.length > 6) value = value.slice(0, 6);
+
+      let formatted = "";
+      if (value.length > 0) formatted += value.substring(0, 2);
+      if (value.length > 2) formatted += "-" + value.substring(2, 4);
+      if (value.length > 4) formatted += "-" + value.substring(4, 6);
+
+      input.value = formatted;
+    });
+
+    function checkCode() {
+      if (input.value === correctCode) {
+        const videoDiv = document.getElementById("video");
+        const iframe = document.getElementById("ytVideo");
+
+        // Your video (with autoplay added)
+        iframe.src = "https://www.youtube.com/embed/XbRSRaf6mVA?autoplay=1";
+
+        videoDiv.style.display = "block";
+      } else {
+        alert("Incorrect code");
+      }
+    }
+  </script>
+
+</body>
+</html>
